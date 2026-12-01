@@ -30,7 +30,10 @@ load = async function(){
     rev = row.revisao;
 
     const faltam = TURMAS.filter(n =>
-      !db.classes.some(c =>
+      !(db.turmasExcluidas2026 || []).some(
+        x => canonTurma(x) === canonTurma(n)
+  ) &&
+  !db.classes.some(c =>
         c.year===ANO &&
         c.shift==='Tarde' &&
         canonTurma(c.name)===canonTurma(n)
